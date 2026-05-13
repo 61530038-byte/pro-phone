@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Phone - عروض الهواتف والإلكترونيات</title>
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --gold: #f0a500;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --gray: #6c757d;
+            --dark-gray: #343a40;
+            --card-bg: #ffffff;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.18);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tajawal', 'Cairo', sans-serif;
+            background: #f1f3f6;
+            color: #2d3436;
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ============ SCROLLBAR ============ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+
+        /* ============ TOP BAR ============ */
+        .top-bar {
+            background: var(--primary);
+            color: #fff;
+            text-align: center;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            animation: slideDown 0.6s ease-out;
+        }
+        .top-bar span {
+            background: var(--accent);
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin: 0 6px;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(233, 68, 96, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 16px rgba(233, 68, 96, 0);
+            }
+        }
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* ============ HEADER / NAV ============ */
+        .header {
+            background: var(--white);
+            padding: 18px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent), #c0392b);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(233, 68, 96, 0.35);
+            transition: var(--transition);
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+        .logo-text h1 {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            margin: 0;
+            line-height: 1;
+        }
+        .logo-text h1 .pro {
+            color: var(--accent);
+        }
+        .logo-text small {
+            font-size: 0.75rem;
+            color: var(--gray);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .nav-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 30px;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(233, 68, 96, 0.3);
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+            color: #fff;
+            text-align: center;
+            padding: 70px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(233, 68, 96, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: floatSlow 8s ease-in-out infinite;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: -40px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(240, 165, 0, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: floatSlow 6s ease-in-out infinite reverse;
+        }
+        @keyframes floatSlow {
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(30px, -30px);
+            }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+        .hero h2 .highlight {
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero .badge-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .hero .badge {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            backdrop-filter: blur(6px);
+        }
+
+        /* ============ SECTION TITLES ============ */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 10px;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 4px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 36px;
+            font-size: 1rem;
+        }
+
+        /* ============ PRODUCT GRID ============ */
+        .products-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px 20px 40px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        .product-card .img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-card .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .img-wrapper img {
+            transform: scale(1.08);
+        }
+        .product-card .discount-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: var(--accent);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 25px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            z-index: 3;
+            box-shadow: 0 4px 14px rgba(233, 68, 96, 0.4);
+            animation: pulse 2.5s infinite;
+        }
+        .product-card .stock-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: #27ae60;
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            z-index: 3;
+        }
+        .product-card .card-body {
+            padding: 20px 18px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card .card-body h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--primary);
+        }
+        .product-card .card-body .category {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .product-card .card-body .specs {
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 12px;
+            flex-grow: 1;
+        }
+        .product-card .card-body .specs span {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 3px 10px;
+            border-radius: 15px;
+            margin: 2px 4px;
+            font-size: 0.78rem;
+        }
+        .product-card .price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+        .product-card .price {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--accent);
+        }
+        .product-card .price .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9rem;
+            margin-left: 6px;
+            font-weight: 500;
+        }
+        .product-card .price .currency {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #666;
+        }
+        .btn-whatsapp-sm {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #25D366;
+            color: #fff;
+            padding: 9px 16px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            white-space: nowrap;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-whatsapp-sm:hover {
+            background: #1ebe5a;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+            transform: scale(1.04);
+        }
+        .btn-whatsapp-sm svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* ============ FEATURED BANNER ============ */
+        .featured-banner {
+            background: linear-gradient(135deg, #fff5f5 0%, #fff0e6 100%);
+            border: 2px dashed var(--accent);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin: 20px 0 40px;
+            text-align: center;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .featured-banner h3 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        .featured-banner p {
+            color: #555;
+            margin-bottom: 16px;
+        }
+        .featured-banner .btn-main-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 35px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 8px 28px rgba(233, 68, 96, 0.3);
+        }
+        .featured-banner .btn-main-cta:hover {
+            background: #d63850;
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(233, 68, 96, 0.4);
+        }
+
+        /* ============ FLOATING WHATSAPP BUTTON ============ */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 28px;
+            left: 28px;
+            z-index: 9999;
+            background: #25D366;
+            color: #fff;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.45);
+            transition: var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            animation: bounceIn 0.8s ease-out, pulseGreen 2s infinite 1s;
+        }
+        .floating-whatsapp:hover {
+            transform: scale(1.12);
+            box-shadow: 0 14px 40px rgba(37, 211, 102, 0.55);
+        }
+        .floating-whatsapp svg {
+            width: 30px;
+            height: 30px;
+        }
+        .floating-whatsapp .tooltip {
+            position: absolute;
+            left: 75px;
+            background: #333;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            font-weight: 600;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .floating-whatsapp:hover .tooltip {
+            opacity: 1;
+        }
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        @keyframes pulseGreen {
+            0%,
+            100% {
+                box-shadow: 0 8px 30px rgba(37, 211, 102, 0.45);
+            }
+            50% {
+                box-shadow: 0 8px 30px rgba(37, 211, 102, 0.75), 0 0 0 20px rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* ============ FOOTER ============ */
+        .footer {
+            background: var(--primary);
+            color: #ccc;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+        .footer strong {
+            color: #fff;
+        }
+        .footer .footer-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #25D366;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .header {
+                padding: 12px 16px;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .nav-links a {
+                padding: 8px 13px;
+                font-size: 0.8rem;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 16px;
+            }
+            .product-card .img-wrapper {
+                height: 200px;
+            }
+            .floating-whatsapp {
+                bottom: 20px;
+                left: 16px;
+                width: 54px;
+                height: 54px;
+            }
+            .floating-whatsapp svg {
+                width: 26px;
+                height: 26px;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+                max-width: 360px;
+                margin: 0 auto;
+            }
+            .hero h2 {
+                font-size: 1.6rem;
+            }
+            .hero {
+                padding: 40px 16px 50px;
+            }
+        }
+
+        /* ============ FADE-IN ANIMATION ============ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== TOP BAR ========== -->
+    <div class="top-bar">
+        🔥 <span>خصم يصل إلى 40%</span> على أحدث الهواتف والإلكترونيات – عروض لفترة محدودة!
+    </div>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-icon">📱</div>
+            <div class="logo-text">
+                <h1><span class="pro">Pro</span> Phone</h1>
+                <small>العالم الرقمي بين يديك</small>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="#" class="active">الرئيسية</a>
+            <a href="#products">الهواتف</a>
+            <a href="#electronics">الإلكترونيات</a>
+            <a href="#contact">تواصل معنا</a>
+        </nav>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>أحدث <span class="highlight">الهواتف</span> والإلكترونيات</h2>
+            <p>تشكيلة واسعة من الهواتف الذكية، السماعات، الساعات الذكية، والإكسسوارات بأسعار تنافسية وعروض حصرية.</p>
+            <div class="badge-row">
+                <span class="badge">🚚 توصيل سريع</span>
+                <span class="badge">✅ ضمان أصلي</span>
+                <span class="badge">💯 جودة مضمونة</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PRODUCTS SECTION ========== -->
+    <div class="products-container" id="products">
+        <h2 class="section-title">📱 عروض الهواتف الذكية</h2>
+        <p class="section-subtitle">أفضل الأسعار على أحدث الموديلات – اطلب الآن عبر واتساب</p>
+
+        <div class="product-grid fade-in">
+
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="img-wrapper">
+                    <span class="discount-badge">🔥 خصم 25%</span>
+                    <span class="stock-badge">متوفر</span>
+                    <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500&h=500&fit=crop"
+                    alt="ايفون 15 برو"
+                    loading="lazy"
+                    onerror="this.style.display='none';this.parentElement.innerHTML+='<div style=font-size:5rem;text-align:center>📱</div>'">
+                </div>
+                <div class="card-body">
+                    <span class="category">آبل</span>
+                    <h3>iPhone 15 Pro Max</h3>
+                    <div class="specs">
+                        <span>256GB</span><span>5G</span><span>48MP</span><span>شاشة 6.7"</span>
+                    </div>
+                    <div class="price-row">
+                        <div class="price">
+                            <span class="old-price">1,850,000 د.ع</span>
+                            1,390,000 <span class="currency">د.ع</span>
+                        </div>
+                        <a href="https://wa.me/964770200932?text=السلام%20عليكم%20أريد%20الاستفسار%20عن%20iPhone%2015%20Pro%20Max"
+                        class="btn-whatsapp-sm" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                        واتساب
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="img-wrapper">
+                <span class="discount-badge">⚡ خصم 30%</span>
+                <span class="stock-badge">متوفر</span>
+                <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500&h=500&fit=crop"
+                alt="سامسونج جالاكسي"
+                loading="lazy"
+                onerror="this.style.display='none';this.parentElement.innerHTML+='<div style=font-size:5rem;text-align:center>📱</div>'">
+            </div>
+            <div class="card-body">
+                <span class="category">سامسونج</span>
+                <h3>Samsung Galaxy S24 Ultra</h3>
+                <div class="specs">
+                    <span>512GB</span><span>5G</span><span>200MP</span><span>قلم S Pen</span>
+                </div>
+                <div class="price-row">
+                    <div class="price">
+                        <span class="old-price">1,650,000 د.ع</span>
+                        1,155,000 <span class="currency">د.ع</span>
+                    </div>
+                    <a href="https://wa.me/964770200932?text=السلام%20عليكم%20أريد%20الاستفسار%20عن%20Samsung%20Galaxy%20S24%20Ultra"
+                    class="btn-whatsapp-sm" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                    واتساب
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+        <div class="img-wrapper">
+            <span class="discount-badge">🎯 عرض خاص</span>
+            <span class="stock-badge">متوفر</span>
+            <img src="https://images.unsplash.com/photo-1592890288564-76628a30a657?w=500&h=500&fit=crop"
+            alt="ايفون 14"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentElement.innerHTML+='<div style=font-size:5rem;text-align:center>📱</div>'">
+        </div>
+        <div class="card-body">
+            <span class="category">آبل</span>
+            <h3>iPhone 14 Pro</h3>
+            <div class="specs">
+                <span>128GB</span><span>5G</span><span>Dynamic Island</span><span>A16</span>
+            </div>
+            <div class="price-row">
+                <div class="price">
+                    <span class="old-price">1,350,000 د.ع</span>
+                    1,050,000 <span class="currency">د.ع</span>
+                </div>
+                <a href="https://wa.me/964770200932?text=السلام%20عليكم%20أريد%20الاستفسار%20عن%20iPhone%2014%20Pro"
+                class="btn-whatsapp-sm" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                واتساب
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Product 4 -->
+<div class="product-card">
+    <div class="img-wrapper">
+        <span class="discount-badge">💥 خصم 20%</span>
+        <span class="stock-badge">متوفر</span>
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&h=500&fit=crop"
+        alt="هاتف شاومي"
+        loading="lazy"
+        onerror="this.style.display='none';this.parentElement.innerHTML+='<div style=font-size:5rem;text-align:center>📱</div>'">
+    </div>
+    <div class="card-body">
+        <span class="category">شاومي</span>
+        <h3>Xiaomi 14 Pro</h3>
+        <div class="specs">
+            <span>256GB</span><span>5G</span><span>Leica</span><span>Snapdragon 8</span>
+        </div>
+        <div class="price-row">
+            <div class="price">
+                <span class="old-price">750,000 د.ع</span>
+                600,000 <span class="currency">د.ع</span>
+            </div>
+            <a href="https://wa.me/964770200932?text=السلام%20عليكم%20أريد%20الاستفسار%20عن%20Xiaomi%2014%20Pro"
+            class="btn-whatsapp-sm" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            واتساب
+        </a>
+    </div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ========== ELECTRONICS SECTION ========== -->
+<div class="products-container" id="electronics">
+    <h2 class="section-title">🎧 الإلكترونيات والإكسسوارات</h2>
+    <p class="section-subtitle">سماعات، ساعات ذكية، شواحن، وباور بانك بأفضل العروض</p>
+
+    <div class="product-grid fade-in">
+        <!-- Electronic 1 -->
+        <div class="product-card">
+            <div class="img-wrapper">
+                <span class="discount-badge">🔊 خصم 35%</span>
+                <span class="stock-badge">متوفر</span>
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop"
+                alt="سماعات ايربودز"
+                loading="lazy"
+                onerror="this.style.display='none';this.parentElement.innerHTML+='<div style=font-size:5rem;text-align:center>🎧</div>'">
+            </div>
+            <div class="card-body">
+                <span class="category">سماعات</span>
+                <h3>Apple AirPods Pro 2</h3>
+                <div class="specs">
+                    <span>ANC</span><span>بلوتوث 5.3</span><span>MagSafe</span>
+                </div>
+                <div class="price-row">
+                    <div class="price">
+                        <span class="old-price">380,000 د.ع</span>
+                        247,000 <span class="currency">د.ع</span>
+                    </div>
+                    <a href="https://wa.me/964770200932?text=السلام%20عليكم%20أريد%20الاستفسار%20عن%20Apple%20AirPods%20Pro%202"
+                    class="btn-whatsapp-sm" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                    واتساب
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Electronic 2 -->
+    <div class="product-card">
+        <div class="img-wrapper">
+            <span class="discount-badge">⌚ خصم 20%</span>
+            <span class="stock-badge">متوفر</span>
+            <img src="https://images.unsplash.com/photo-1546868871-af0de0ae72be?w=500&h=500&fit=crop"
+            alt="ساعة ذكية"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentElement.innerHTML+='<div style=font-size:5rem;text-align:center>⌚</div>'">
+        </div>
+        <div class="card-body">
+            <span class="category">ساعات ذكية</span>
+            <h3>Samsung Galaxy Watch 6</h3>
+            <div class="specs">
+                <span>GPS</span><span>مراقبة صحية</span><span>AMOLED</span>
+            </div>
+            <div class="price-row">
+                <div class="price">
+                    <span class="old-price">420,000 د.ع</span>
+                    336,000 <span class="currency">د.ع</span>
+                </div>
+                <a href="https://wa.me/964770200932?text=السلام%20عليكم%20أريد%20الاستفسار%20عن%20Samsung%20Galaxy%20Watch%206"
+                class="btn-whatsapp-sm" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                واتساب
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Electronic 3 -->
+<div class="product-card">
+    <div class="img-wrapper">
+        <span class="discount-badge">🔋 عرض</span>
+        <span class="stock-badge">متوفر</span>
+        <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500&h=500&fit=crop"
+        alt="باور بانك"
+        loading="lazy"
+        onerror="this.style.display='none';this.parentElement.innerHTML+='<div style=font-size:5rem;text-align:center>🔋</div>'">
+    </div>
+    <div class="card-body">
+        <span class="category">شواحن</span>
+        <h3>Anker Power Bank 20000mAh</h3>
+        <div class="specs">
+            <span>PD 65W</span><span>USB-C</span><span>شحن سريع</span>
+        </div>
+        <div class="price-row">
+            <div class="price">
+                <span class="old-price">85,000 د.ع</span>
+                62,000 <span class="currency">د.ع</span>
+            </div>
+            <a href="https://wa.me/964770200932?text=السلام%20عليكم%20أريد%20الاستفسار%20عن%20Anker%20Power%20Bank"
+            class="btn-whatsapp-sm" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            واتساب
+        </a>
+    </div>
+</div>
+</div>
+
+<!-- Electronic 4 -->
+<div class="product-card">
+    <div class="img-wrapper">
+        <span class="discount-badge">🎮 خصم 15%</span>
+        <span class="stock-badge">متوفر</span>
+        <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=500&h=500&fit=crop"
+        alt="تابلت"
+        loading="lazy"
+        onerror="this.style.display='none';this.parentElement.innerHTML+='<div style=font-size:5rem;text-align:center>📋</div>'">
+    </div>
+    <div class="card-body">
+        <span class="category">أجهزة لوحية</span>
+        <h3>iPad Air 11" M2</h3>
+        <div class="specs">
+            <span>128GB</span><span>WiFi</span><span>M2 Chip</span><span>Liquid Retina</span>
+        </div>
+        <div class="price-row">
+            <div class="price">
+                <span class="old-price">890,000 د.ع</span>
+                756,000 <span class="currency">د.ع</span>
+            </div>
+            <a href="https://wa.me/964770200932?text=السلام%20عليكم%20أريد%20الاستفسار%20عن%20iPad%20Air%20M2"
+            class="btn-whatsapp-sm" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            واتساب
+        </a>
+    </div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ========== FEATURED BANNER ========== -->
+<div class="featured-banner fade-in" id="contact">
+    <h3>📞 اطلب الآن واحصل على خصم إضافي!</h3>
+    <p>تواصل معنا مباشرة عبر الواتساب للاستفسار عن أي منتج أو للحصول على عرض خاص. رد سريع وخدمة متميزة.</p>
+    <a href="https://wa.me/964770200932?text=السلام%20عليكم%20أريد%20الاستفسار%20عن%20العروض%20المتوفرة%20في%20Pro%20Phone"
+    class="btn-main-cta" target="_blank" rel="noopener">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    تواصل عبر الواتساب – 0770200932
+</a>
+</div>
+
+<!-- ========== FLOATING WHATSAPP BUTTON ========== -->
+<a href="https://wa.me/964770200932?text=السلام%20عليكم%20أريد%20الاستفسار%20عن%20منتجات%20Pro%20Phone"
+class="floating-whatsapp"
+target="_blank"
+rel="noopener"
+title="تواصل معنا عبر الواتساب">
+<span class="tooltip">تواصل معنا!</span>
+<svg viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+</svg>
+</a>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+    <p>© 2025 <strong>Pro Phone</strong> – جميع الحقوق محفوظة</p>
+    <p>العالم الرقمي بين يديك | عروض الهواتف والإلكترونيات</p>
+    <a href="https://wa.me/964770200932" class="footer-whatsapp" target="_blank" rel="noopener">
+        📱 واتساب: 0770200932
+    </a>
+</footer>
+
+<!-- ========== SCROLL ANIMATION SCRIPT ========== -->
+<script>
+    // Fade-in on scroll
+    const fadeElements = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -40px 0px'
+    });
+
+    fadeElements.forEach(el => observer.observe(el));
+
+    // Trigger immediately for any elements already in view
+    window.addEventListener('load', () => {
+        fadeElements.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                el.classList.add('visible');
+            }
+        });
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === '#') return;
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    console.log('🚀 Pro Phone - الصفحة جاهزة!');
+    console.log('📱 للتواصل واتساب: 0770200932');
+</script>
+</body>
+</html>
